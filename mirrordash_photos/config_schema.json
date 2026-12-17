@@ -13,14 +13,16 @@
       "enum": ["uploaded", "immich", "unsplash", "pexels", "apod", "wikimedia"],
       "enum_titles": ["Photos uploaded here", "Immich", "Unsplash", "Pexels", "NASA: Astronomy Picture of the Day", "Wikimedia: Picture of the Day"],
       "title": "Source",
-      "description": "Where the photos come from. The settings for the other sources are left as they are."
+      "description": "Where the photos come from.",
+      "help": "The settings for the other sources are left as they are."
     },
     "photos": {
       "format": "files",
       "accept": "image",
       "max_files": 500,
       "title": "Photos",
-      "description": "They are shrunk to the mirror's screen on your phone before they're sent, without their location, and they aren't in backups.",
+      "description": "Shrunk on your phone first; no location, not in backups.",
+      "help": "They are shrunk to the mirror's screen on your phone before they're sent, without their location, and they aren't in backups.",
       "show_if": {"source": ["uploaded"]}
     },
     "immich_url": {
@@ -36,7 +38,7 @@
       "format": "password",
       "default": "",
       "title": "API key",
-      "description": "In Immich: your account → Account Settings → API Keys → New API Key.",
+      "help": "In Immich: your account → Account Settings → API Keys → New API Key.",
       "show_if": {"source": ["immich"]}
     },
     "immich_mode": {
@@ -52,7 +54,8 @@
       "type": "string",
       "default": "",
       "title": "Album ID",
-      "description": "For An album: open the album in Immich, the ID is the last part of the address.",
+      "description": "For An album: the album's ID.",
+      "help": "Open the album in Immich; the ID is the last part of the address.",
       "show_if": {"source": ["immich"]}
     },
     "order": {
@@ -61,7 +64,7 @@
       "enum": ["name", "uploaded", "random"],
       "enum_titles": ["By date taken", "As added", "Shuffled"],
       "title": "Order",
-      "description": "By date taken uses the date the mirror puts first in an uploaded photo's name.",
+      "help": "By date taken uses the date the mirror puts first in an uploaded photo's name.",
       "show_if": {"source": ["uploaded", "immich"]}
     },
     "unsplash_key": {
@@ -69,14 +72,15 @@
       "format": "password",
       "default": "",
       "title": "API key",
-      "description": "The Access Key from unsplash.com/developers: New Application, then its Access Key.",
+      "help": "The Access Key from unsplash.com/developers: New Application, then its Access Key.",
       "show_if": {"source": ["unsplash"]}
     },
     "unsplash_query": {
       "type": "string",
       "default": "",
       "title": "Search",
-      "description": "Words for the photos, like nature or northern lights. Empty: any photo.",
+      "description": "Words for the photos. Empty: any photo.",
+      "help": "For example nature or northern lights.",
       "show_if": {"source": ["unsplash"]}
     },
     "unsplash_collections": {
@@ -107,7 +111,8 @@
       "enum": ["any", "landscape", "portrait"],
       "enum_titles": ["Any", "Landscape", "Portrait"],
       "title": "Orientation",
-      "description": "Only photos of this shape (Pexels: with a search only), to match your screen.",
+      "description": "Only photos of this shape, to match your screen.",
+      "help": "On Pexels this works with a search only.",
       "show_if": {"source": ["unsplash", "pexels"]}
     },
     "nasa_key": {
@@ -115,14 +120,16 @@
       "format": "password",
       "default": "",
       "title": "API key",
-      "description": "Optional, a NASA key from api.nasa.gov. Without one a shared demo key is used, which is often enough.",
+      "description": "Optional. Empty: a shared demo key.",
+      "help": "A NASA key from api.nasa.gov. Without one a shared demo key is used, which is often enough.",
       "show_if": {"source": ["apod"]}
     },
     "interval": {
       "type": "integer",
       "default": 60,
       "title": "Time per photo",
-      "description": "How long each photo is shown. Unsplash: 90 at least. The pictures of the day change once a day.",
+      "description": "How long each photo is shown.",
+      "help": "Unsplash: 90 at least. The pictures of the day change once a day.",
       "unit": "s"
     },
     "fit": {
@@ -131,13 +138,14 @@
       "enum": ["contain", "cover"],
       "enum_titles": ["Whole photo", "Fill the screen"],
       "title": "Photo size",
-      "description": "Whole photo: all of it, with black (glass) beside it. Fill the screen: fills the screen (in Background) or the box, the edges cropped."
+      "help": "Whole photo: all of it, with black (glass) beside it.\n\nFill the screen: fills the screen (in Background) or the box, the edges cropped."
     },
     "vignette": {
       "type": "boolean",
       "default": false,
       "title": "Darker edges",
-      "description": "Darkens the photo towards the edges, so the other modules' text stays readable over it. Brightness: the opacity setting."
+      "description": "Keeps other modules' text readable over the photo.",
+      "help": "Darkens the photo towards the edges, so the other modules' text stays readable over it. Brightness: the opacity setting."
     }
   },
   "required": ["source"]
